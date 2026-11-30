@@ -22,16 +22,32 @@ public class GameController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public GameResponse cadastrar(@Valid @RequestBody GameRequest request) {
+    public GameResponse cadastrar(
+            @Valid @RequestBody GameRequest request
+    ) {
         return gameService.cadastrar(request);
     }
 
+    // LISTAGEM E FILTROS
     @GetMapping
     public List<GameResponse> listar(
             @RequestParam(required = false) String nome,
-            @RequestParam(required = false) String plataforma
+            @RequestParam(required = false) String plataforma,
+            @RequestParam(required = false) Long categoriaId,
+            @RequestParam(required = false) Integer ano,
+            @RequestParam(required = false) Double preco,
+            @RequestParam(required = false) Double precoMin,
+            @RequestParam(required = false) Double precoMax
     ) {
-        return gameService.filtrar(nome, plataforma);
+        return gameService.filtrar(
+                nome,
+                plataforma,
+                categoriaId,
+                ano,
+                preco,
+                precoMin,
+                precoMax
+        );
     }
 
     @GetMapping("/{id}")
